@@ -1,0 +1,96 @@
+/*function signature/sample */
+function newPrice(currentPrice , discount ) {
+     // You have to write your code here
+    if (typeof currentPrice !== "number" || typeof discount !== "number" || discount < 0 || discount > 100) {
+        return "Invalid"
+    }
+    const discountAmount= (currentPrice * discount) / 100;
+    const lestprice = currentPrice - discountAmount;
+    return lestprice.toFixed(3);
+}
+
+
+
+/*function signature/sample */
+function validOtp(otp) {
+     // You have to write your code here
+    if (typeof otp !== 'string' ) {
+        return "Invalid";
+    }
+    if (otp.length === 8 && otp.startsWith('ph-') && otp === "ph-10985") {
+        return true;
+    }
+    else {
+        return false;
+    }
+}
+
+
+
+/*function signature/sample */
+function finalScore (omr) {
+    //write your code here
+    const right = omr.right;
+    const wrong = omr.wrong;
+    const skip = omr.skip;
+    if (right + wrong + skip !== 100) {
+        return "Invalid";
+    }
+    const omrtotal = (right * 1 ) - (wrong * 0.5)
+    return Math.round(omrtotal);
+}
+
+
+
+/*function signature/sample */
+function gonoVote(array) {
+          //write your code here
+        if (!Array.isArray(array)) {
+            return "Invalid";
+        }
+        let ha = 0;
+        let na = 0;
+        for (let i = 0; i<array.length; i++) {
+            if (array[i] !== "ha" && array[i] !== "na") {
+                return "Invalid";
+            }
+            if (array[i] === "ha") {
+                ha++;
+            }
+            else if (array[i] === "na") {
+                na++;
+            }
+        }
+        if (ha > na) {
+            return true;
+        }
+        else if (ha === na){
+            return 'equal';
+        }
+        else {
+            return false;
+        }
+}
+
+
+
+function analyzeText(str) {
+    // Your code here
+    if (typeof str !== 'string' || str.trim().length === 0) {
+        return "Invalid";
+    }
+    const token = str.split(' ').join('').length;
+    const words = str.split(' ');
+    let longestWord = '';
+    words.forEach(word => {
+        if (word.length > longestWord.length) {
+            longestWord = word;
+        }
+    });
+    return {
+        longwords : longestWord,
+        token :token,
+    };
+    
+
+}
